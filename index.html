@@ -27,38 +27,71 @@
       <form id="booking-form" novalidate>
         <div class="field">
           <label for="student-name">الاسم الكامل</label>
-          <input id="student-name" name="studentName" type="text" required minlength="3" maxlength="100" pattern="^[\u0600-\u06FFA-Za-z\s]+$" />
+          <input
+            id="student-name"
+            name="studentName"
+            type="text"
+            required
+            minlength="3"
+            maxlength="100"
+            pattern="^[\u0600-\u06FFA-Za-z\s]+$"
+          />
           <small class="error" data-for="student-name"></small>
         </div>
 
         <div class="field">
           <label for="student-id">الرقم الجامعي</label>
-          <input id="student-id" name="studentId" type="text" required pattern="^\d{8}$" maxlength="8" />
+          <input
+            id="student-id"
+            name="studentId"
+            type="text"
+            inputmode="numeric"
+            required
+            pattern="^\d{8}$"
+            maxlength="8"
+          />
           <small class="error" data-for="student-id"></small>
         </div>
 
         <div class="field">
           <label for="student-email">البريد الإلكتروني</label>
-          <input id="student-email" name="studentEmail" type="email" required maxlength="100" />
+          <input
+            id="student-email"
+            name="studentEmail"
+            type="email"
+            required
+            maxlength="100"
+          />
           <small class="error" data-for="student-email"></small>
         </div>
 
         <div class="field">
           <label for="project-title">عنوان المشروع</label>
-          <input id="project-title" name="projectTitle" type="text" required minlength="5" maxlength="100" />
+          <input
+            id="project-title"
+            name="projectTitle"
+            type="text"
+            required
+            minlength="5"
+            maxlength="100"
+          />
           <small class="error" data-for="project-title"></small>
         </div>
 
         <div class="field">
           <label for="selected-slot">الموعد المختار</label>
-          <input id="selected-slot" name="selectedSlot" type="text" readonly />
+          <input id="selected-slot" name="selectedSlot" type="text" dir="ltr" readonly />
         </div>
 
-        <button type="submit">تأكيد الحجز</button>
+        <button type="submit" class="btn btn-submit">تأكيد الحجز</button>
         <div id="form-feedback" role="status"></div>
       </form>
     </section>
   </main>
+
+  <footer class="footer">
+    تطبيق تعليمي، البيانات محفوظة محلياً في هذا المتصفح فقط.
+  </footer>
 
   <script src="script.js"></script>
 </body>
