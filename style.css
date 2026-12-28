@@ -48,6 +48,11 @@ body {
   cursor: pointer;
 }
 
+.step:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .step.active {
   border-color: #0f766e;
   color: #0f766e;
@@ -56,7 +61,7 @@ body {
 
 .container {
   max-width: 960px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.5rem;
   padding: 0 1rem;
   display: grid;
   gap: 1rem;
@@ -107,6 +112,7 @@ body {
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
   width: fit-content;
+  margin-bottom: 0.35rem;
 }
 
 .btn {
@@ -114,14 +120,19 @@ body {
   color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 0.65rem 1rem;
-  font-size: 0.92rem;
-  font-weight: 600;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .btn:hover {
   background: #0b5c56;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 0.35rem;
 }
 
 .btn-back {
@@ -134,11 +145,10 @@ body {
   padding: 0.25rem 0;
 }
 
-/* الفترات الزمنية */
 .slots-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.65rem;
   margin-top: 0.75rem;
 }
 
@@ -147,17 +157,19 @@ body {
   background: #ecfdf9;
   color: #0f5c56;
   border-radius: 10px;
-  padding: 0.65rem 0.4rem;
+  padding: 0.65rem 0.45rem;
   text-align: center;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   cursor: pointer;
+  direction: ltr;
 }
 
 .slot small {
   display: block;
-  font-weight: 400;
-  margin-top: 0.15rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+  direction: rtl;
 }
 
 .slot.selected {
@@ -180,7 +192,7 @@ body {
   text-align: center;
   padding: 0.65rem;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
@@ -189,7 +201,7 @@ body {
   flex-wrap: wrap;
   gap: 1rem;
   margin-top: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: #516873;
 }
 
@@ -207,21 +219,20 @@ body {
 .legend .lg-booked::before { background: #fdecec; border: 1px solid #f3b5b5; }
 .legend .lg-break::before { background: #eceff1; border: 1px solid #cfd8dc; }
 
-/* نموذج بيانات الطالب */
 .field {
   margin-bottom: 0.9rem;
 }
 
 .field label {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   margin-bottom: 0.3rem;
 }
 
 .field input {
   width: 100%;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.8rem;
   border: 1.5px solid #cbd7dc;
   border-radius: 8px;
   font-size: 0.95rem;
@@ -234,29 +245,45 @@ body {
 
 .field input[readonly] {
   background: #f1f5f7;
-  font-weight: 600;
+  font-weight: 700;
+  text-align: center;
 }
 
 .error {
   display: block;
   color: #c62828;
-  font-size: 0.78rem;
-  min-height: 1rem;
-  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
 }
 
 #form-feedback {
-  margin-top: 0.85rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 #form-feedback.success {
-  color: #0f766e;
+  color: #0f5c56;
   background: #ecfdf9;
   border: 1px solid #99d6cf;
-  padding: 0.65rem;
+  padding: 0.75rem;
   border-radius: 8px;
+}
+
+#form-feedback.error-box {
+  color: #a62b2b;
+  background: #fdecec;
+  border: 1px solid #f3b5b5;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.footer {
+  text-align: center;
+  color: #607680;
+  font-size: 0.82rem;
+  padding: 0 1rem 1.5rem;
 }
 
 @media (max-width: 520px) {
